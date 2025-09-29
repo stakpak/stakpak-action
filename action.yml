@@ -46,6 +46,11 @@ inputs:
     required: false
     default: ""
 
+  args:
+    description: "Additional arguments to pass to Stakpak Agent"
+    required: false
+    default: ""
+
 outputs:
   version:
     description: "The version of Stakpak CLI that was installed"
@@ -141,6 +146,10 @@ runs:
 
         if [ "${{ inputs.max_steps }}" != "" ]; then
           STAKPAK_CMD="$STAKPAK_CMD --max-steps ${{ inputs.max_steps }}"
+        fi
+
+        if [ "${{ inputs.args }}" != "" ]; then
+          STAKPAK_CMD="$STAKPAK_CMD ${{ inputs.args }}"
         fi
 
         STAKPAK_CMD="$STAKPAK_CMD \"${{ inputs.prompt }}\""
